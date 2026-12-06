@@ -5,6 +5,9 @@ QtObject{
   id: root
   property int radius: 3
   property int currentIndex: 0
+  property int barHeight: 36
+  property int heightSpace: 2
+  property int spacing: 2
   readonly property var schemes:[
     {
       name: "Catppuccin Mocha",

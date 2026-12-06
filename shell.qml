@@ -1,13 +1,14 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
-import "launcher"
-import "bar"
+import qs.launcher
+import qs.Bar
 
 ShellRoot{
   id: root
   property bool launcherOpen: false
-  property bool bar: true
+  property bool barVisible: true
+
 
   IpcHandler {
     target:"shell"
@@ -16,5 +17,5 @@ ShellRoot{
   }
 
   Launcher{shell:root}
-  Bar{shell:root}
+  Bar{shell:root }
 }
