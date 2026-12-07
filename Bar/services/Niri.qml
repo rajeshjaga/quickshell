@@ -67,6 +67,7 @@ Singleton{
         console.log(name)
         if(name==="WorkspaceActivated"){
           root.activeWorkspacesId=ev.WorkspaceActivated.id
+          if(!fetchWs.running){ fetchWs.running=!fetchWs.running}
         }
       }
     }

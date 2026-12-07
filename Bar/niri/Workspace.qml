@@ -30,13 +30,14 @@ Item{
 
           Rectangle{
 
-            implicitWidth:workspace.implicitWidth+Theme.spacing
+            implicitWidth:workspace.implicitWidth+Theme.spacing+10
             implicitHeight:workspace.implicitHeight+Theme.spacing
             color: Niri.activeWorkspacesId===modelData.id?Theme.accent:Theme.surface
+            radius:Theme.radius
             Text{
               id:workspace
               text: modelData.idx
-            color: Niri.activeWorkspacesId===modelData.id?Theme.surface:Theme.text
+              color: Niri.activeWorkspacesId===modelData.id?Theme.surface:Theme.text
               font.pixelSize: Theme.barFontSize
               font.family: Theme.fontFamily
             }

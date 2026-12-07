@@ -44,7 +44,7 @@ Item{
         font.pixelSize: Theme.barFontSize
         font.family: Theme.fontFamily
 
-        text: (bat.percentage*100) + "%"
+        text: Math.round(bat.percentage*100) + "%"
       }
     }
   }
