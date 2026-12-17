@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.UPower
+import "../../services/"
 import qs
 
 Item{
@@ -8,10 +9,9 @@ Item{
 
   implicitWidth:batteryContainer.implicitWidth
   implicitHeight:batteryContainer.implicitHeight
+  property var bat: Battery
 
-  property var bat:UPower.displayDevice
-  property var batState: (bat.state === UPower.displayDevice.state)? "󰂄": "󰁹 "
-  visible: bat.isPresent
+  visible: Battery.batteryPresent
 
   Rectangle{
     id: batteryContainer
@@ -30,11 +30,10 @@ Item{
         id:batteryIcon
 
         color: Theme.text
-
         font.pixelSize: Theme.barFontSize
         font.family: Theme.fontFamily
 
-        text: batState
+        text: Battery.batteryIconPer
       }
 
       Text{
@@ -44,7 +43,7 @@ Item{
         font.pixelSize: Theme.barFontSize
         font.family: Theme.fontFamily
 
-        text: Math.round(bat.percentage*100) + "%"
+        text: Battery.batPercent+ "%"
       }
     }
   }

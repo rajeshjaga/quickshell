@@ -75,7 +75,7 @@ Item{
           font.family: Theme.fontFamily
           font.bold: true
 
-          text: Qt.formatDateTime(barClock.date, "hh:mm")
+          text: Qt.formatDateTime(barClock.date, "dddd dd-MMM hh:mm")
         }
       }
     }

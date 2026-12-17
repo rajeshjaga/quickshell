@@ -77,7 +77,7 @@ Singleton{
   }
 
   function focusWorkspace(idx){
-    Quickshell.execDetached([])
+    Quickshell.execDetached(["niri", "msg", "focus-workspace", idx])
   }
   function focusWindow(id){
     Quickshell.execDetached([])

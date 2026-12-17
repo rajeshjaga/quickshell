@@ -1,1 +1,2 @@
 singleton Niri 1.0 Niri.qml
+singleton Battery 1.0 Battery.qml

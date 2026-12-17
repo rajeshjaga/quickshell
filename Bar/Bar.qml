@@ -24,10 +24,9 @@ Scope{
       visible: scope.shell.barVisible
       screen: modelData
       implicitHeight: Theme.barHeight
-      implicitWidth: screen.width - 10
+      implicitWidth: screen.width
       anchors.top: true
       margins.bottom: 5
-      margins.top: 5
       margins.left: 5
       margins.right: 5
       color: "transparent"
@@ -35,7 +34,7 @@ Scope{
       Rectangle{
         anchors.fill:parent
         color: Theme.bg
-        radius:Theme.radius
+        radius:0
         RowLayout{
           anchors.fill:parent
           anchors.leftMargin: 5

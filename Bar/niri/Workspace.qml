@@ -26,7 +26,7 @@ Item{
       spacing:2
 
       Repeater{
-        model:Niri.workspaces.filter(w=>w.output === root.screen)
+        model:workspaces.filter(w=>w.output === root.screen)
 
           Rectangle{
 
@@ -37,12 +37,23 @@ Item{
             Text{
               id:workspace
               text: modelData.idx
+              anchors.centerIn: parent
               color: Niri.activeWorkspacesId===modelData.id?Theme.surface:Theme.text
               font.pixelSize: Theme.barFontSize
               font.family: Theme.fontFamily
+              font.bold: true
             }
+            MouseArea {
+              Layout.fillWidth: true
+              Layout.fillHeight: true
+              acceptedButtons: Qt.LeftButton | Qt.RightButton
+              onClicked: mouse =>{
+                if(mouse.button === Qt.LeftButton) Niri.focusWorkspace(modelData.id)
+                console.log(modelData.id)
+              }
+            }
+          }
         }
       }
     }
   }
-}
