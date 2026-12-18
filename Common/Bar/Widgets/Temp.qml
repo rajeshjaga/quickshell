@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Io
 import qs
+import qs.Services
 
 Item{
   id:root
@@ -17,7 +17,7 @@ Item{
       id:temp
       anchors.centerIn: parent
       color: Theme.text
-      text: "CPU"
+      text:System.tempIcon+ System.coretemp
       font.pixelSize: Theme.barFontSize
       font.family: Theme.fontFamily
     }

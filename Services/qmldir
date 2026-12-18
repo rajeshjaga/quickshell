@@ -1,0 +1,4 @@
+singleton Niri 1.0 Niri.qml
+singleton Battery 1.0 Battery.qml
+singleton System 1.0 System.qml
+singleton Network 1.0 Network.qml

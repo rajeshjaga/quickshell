@@ -12,7 +12,7 @@ QtObject{
     {
       name: "Catppuccin Mocha",
       bg: "#1e1e2e",
-      surface: "#313244",
+      surface: "transparent",
       text: "#cdd6f4",
       accent: "#cba6f7",
       secondary: "#89b4fa",

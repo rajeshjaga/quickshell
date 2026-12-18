@@ -40,11 +40,20 @@ Item{
             colorizationColor:Theme.text
           }
           MouseArea {
+            id: mshover
             anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
             onClicked: mouse => {
-              if (mouse.button === Qt.LeftButton) sysitem.modelData.activate()
-              else sysitem.modelData.secondaryActivate()
+              const item = sysitem.modelData
+              if (mouse.button === Qt.LeftButton) {
+                item.activate()
+              } else if (mouse.button === Qt.RightButton && item.hasMenu) {
+                menuAnchor.open()
+              } else if (mouse.button === Qt.MiddleButton) {
+                item.secondaryActivate()
+              }
             }
           }
         }

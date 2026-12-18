@@ -30,29 +30,6 @@ Item{
       anchors.centerIn:parent
       spacing:2
 
-      Rectangle{
-        id:clockIconContainer
-
-        color: Theme.accent
-        radius:Theme.radius
-
-        implicitWidth:clockicon.implicitWidth
-        implicitHeight:clockicon.implicitHeight
-
-        Text{
-          id: clockicon
-
-          color: Theme.surface
-
-          leftPadding:5
-          rightPadding:5
-
-          font.pixelSize: Theme.barFontSize
-          font.family: Theme.fontFamily
-
-          text: ""
-        }
-      }
 
       Rectangle{
         id: timeContainer
@@ -75,7 +52,7 @@ Item{
           font.family: Theme.fontFamily
           font.bold: true
 
-          text: Qt.formatDateTime(barClock.date, "hh:mm")
+          text: Qt.formatDateTime(barClock.date, "ddd dd MMMM hh:mm")
         }
       }
     }

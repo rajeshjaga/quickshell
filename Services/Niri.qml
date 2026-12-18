@@ -25,7 +25,6 @@ Singleton{
           }
         }
         catch(e){
-          console.log(e)
         }
       }
     }
@@ -64,7 +63,6 @@ Singleton{
         }
         if(!ev || typeof ev !== "object") return;
         const name = Object.keys(ev)[0];
-        console.log(name)
         if(name==="WorkspaceActivated"){
           root.activeWorkspacesId=ev.WorkspaceActivated.id
           if(!fetchWs.running){ fetchWs.running=!fetchWs.running}

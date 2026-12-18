@@ -1,8 +1,8 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
-import qs.launcher
-import qs.Bar
+import qs.Common.launcher
+import qs.Common.Bar
 
 ShellRoot{
   id: root

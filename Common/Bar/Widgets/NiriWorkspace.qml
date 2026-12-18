@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
-import "../services/"
+import qs.Services
 import qs
 
 Item{
@@ -36,6 +36,7 @@ Item{
             radius:Theme.radius
             Text{
               id:workspace
+              anchors.centerIn: parent
               text: modelData.idx
               color: Niri.activeWorkspacesId===modelData.id?Theme.surface:Theme.text
               font.pixelSize: Theme.barFontSize
