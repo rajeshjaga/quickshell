@@ -27,6 +27,7 @@ Scope{
       Rectangle{
         anchors.fill:parent
         color: Theme.bg
+
         RowLayout{
           anchors.fill:parent
           anchors.leftMargin: 5
@@ -38,11 +39,14 @@ Scope{
             Layout.fillWidth:true
             Layout.preferredWidth: 1
             spacing: 5
+
             NiriWorkspace{screen:barWindow.modelData.name}
             Item{ Layout.fillWidth:true }
+
           }
 
           Clock{}
+
           RowLayout{
             id: systemsBar
             Layout.fillWidth:true
@@ -55,6 +59,7 @@ Scope{
             Volume{}
             Battery{}
             Systray{}
+
           }
         }
       }

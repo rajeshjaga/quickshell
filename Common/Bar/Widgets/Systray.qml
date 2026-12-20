@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 import qs
@@ -45,13 +46,22 @@ Item{
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+            onPressed: mouse =>{
+              if( mouse.button === Qt.RightButton ){
+                root.openContextMenu();
+                mouse.accepted = true
+              }
+            }
             onClicked: mouse => {
               const item = sysitem.modelData
-              if (mouse.button === Qt.LeftButton) {
-                item.activate()
-              } else if (mouse.button === Qt.RightButton && item.hasMenu) {
-                menuAnchor.open()
-              } else if (mouse.button === Qt.MiddleButton) {
+              if(mouse.button === Qt.LeftButton){
+                if(!item.onlyMenu){
+                  item.activate()
+                }else if(item.hasMenu){
+                  item.openContextMenu()
+                }
+              }
+              else if (mouse.button === Qt.MiddleButton ){
                 item.secondaryActivate()
               }
             }
