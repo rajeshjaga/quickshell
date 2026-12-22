@@ -46,23 +46,22 @@ Item{
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
-            onPressed: mouse =>{
-              if( mouse.button === Qt.RightButton ){
-                root.openContextMenu();
+            onPressed: function(mouse){
+              console.log(modelData.hasMenu)
+              if (mouse.button === Qt.RightButton) {
+                modelData.display(mouse)
                 mouse.accepted = true
               }
             }
-            onClicked: mouse => {
-              const item = sysitem.modelData
-              if(mouse.button === Qt.LeftButton){
-                if(!item.onlyMenu){
-                  item.activate()
-                }else if(item.hasMenu){
-                  item.openContextMenu()
-                }
-              }
-              else if (mouse.button === Qt.MiddleButton ){
-                item.secondaryActivate()
+            onClicked: function(mouse){
+              if (mouse.button === Qt.RightButton) {
+                mouse.accepted = true
+              } else if (mouse.button === Qt.MiddleButton) {
+                modelData.secondaryActivate()
+              } else if (sysitem.onlyMenu) {
+                modelData.display(mouse)
+              } else {
+                modelData.activate()
               }
             }
           }

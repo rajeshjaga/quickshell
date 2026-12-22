@@ -7,7 +7,8 @@ Singleton{
   id:root
 
   property var workspaces:[]
-  property int activeWorkspacesId:-1
+  property int activeWorkspacesId:1
+  property bool refetch: true
 
   Process {
     id:fetchWs
@@ -19,15 +20,12 @@ Singleton{
           const line = JSON.parse(text);
           line.sort((a,b) => a.idx - b.idx);
           root.workspaces=line;
-          const active = line.find(w => w.is_active)
-          if(active){
-            activeWorkspacesId=active.id
-          }
         }
         catch(e){
         }
       }
     }
+    onExited: if ( root.refetch) {root.refetch = false; running = true }
   }
 
   // Process {
@@ -47,6 +45,10 @@ Singleton{
   //   }
   // }
 
+  function prefetch(){
+    if(fetchWs.running) refetch = true
+    else fetchWs.running = true
+  }
   Process {
     id: niriStream
     command: ["niri", "msg", "--json", "event-stream"]
@@ -63,21 +65,26 @@ Singleton{
         }
         if(!ev || typeof ev !== "object") return;
         const name = Object.keys(ev)[0];
-        if(name==="WorkspaceActivated"){
-          root.activeWorkspacesId=ev.WorkspaceActivated.id
-          if(!fetchWs.running){ fetchWs.running=!fetchWs.running}
+
+        if( (name==="WorkspaceActivated") || (name === "WorkspacesChanged") ){
+          root.prefetch()
         }
+        // if(name==="WorkspaceActivated") {
+        //   root.activeWorkspacesId=ev.WorkspaceActivated.id
+        //   if(!fetchWs.running){ fetchWs.running=true}
+        // }
+        // if( name === "WorkspacesChanged"){
+        //   if(!fetchWs.running){ fetchWs.running=true}
+        // }
       }
     }
   }
+
   Component.onCompleted: {
     if(!niriStream.running) niriStream.running=true
   }
 
   function focusWorkspace(idx){
-    Quickshell.execDetached([])
-  }
-  function focusWindow(id){
-    Quickshell.execDetached([])
+    Quickshell.execDetached(["niri", "msg", "action", "focus-workspace",idx])
   }
 }
